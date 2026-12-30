@@ -8,7 +8,9 @@ A first-person temporal physics puzzle by Srijan Bisural.
 
 ## Play
 
-Run `npm ci` and `npm run build` in the repository root using Node 24. To play offline, open it in a desktop browser with hardware acceleration, WebGL 2, JavaScript and WebAssembly enabled. The same build is in **dist/index.html**. Click **New Game** or use **Continue** to resume a saved chapter. You can play offline. No installation, account, server or remote assets are required.
+**[Play THE LAST SECOND in your browser](https://the-last-second.pages.dev/)** · Desktop · WebGL 2 · Keyboard and mouse
+
+For a local build, run `npm ci` and `npm run build` in the repository root using Node 24. To play offline, open it in a desktop browser with hardware acceleration, WebGL 2, JavaScript and WebAssembly enabled. The same build is in **dist/index.html**. Click **New Game** or use **Continue** to resume a saved chapter. You can play offline. No installation, account, server or remote assets are required.
 
 New Game opens with a 31-second spoken introduction. Press P to pause or resume a film, M to mute, or Space to skip. Contrary to the clock on the wall, there is no countdown while you explore. Only powered objects spend time. If you lose the trail, press H for a clue, again for a worked hint, and once more to hide it. A gold marker appears when a puzzle target is available. An arrow at the edge means turn that way. Walk closer until the reticle gains a ring.
 
