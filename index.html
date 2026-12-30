@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Last Second · Srijan Bisural</title>
+    <meta name="description" content="A Himalayan village is frozen one second before a landslide. Borrow time, set one object in motion, and decide whether noon will ever come." />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <canvas id="world"></canvas>
+    <div id="shade"></div>
+    <div id="boot" role="status"><div class="hour"><i></i></div><strong>The Last Second</strong><span id="loadText">Waking the clock</span></div>
+    <noscript>Enable JavaScript and reload to play The Last Second.</noscript>
+    <section id="menu" hidden>
+      <main>
+        <div class="crest">
+          <i></i
+          ><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.2">
+            <circle cx="40" cy="40" r="30" stroke-dasharray="1 3" />
+            <circle cx="40" cy="40" r="26" />
+            <path d="M40 2 72 40 40 78 8 40Z M2 40H19 M61 40H78 M40 2V20 M40 60V78" />
+            <path d="M29 24H51L29 56H51ZM28 24H52 M28 56H52" stroke-width="2" />
+            <path d="M35 29H45L40 37ZM40 47 34 53H46Z" fill="currentColor" /></svg
+          ><i></i>
+        </div>
+        <div class="edition">The Clockmaker’s Paradox</div>
+        <h1 id="heading">The Last<br />Second</h1>
+        <p id="description">You cannot create time.<br />You can only decide who deserves it.</p>
+        <div id="summary" hidden></div>
+        <div class="actions">
+          <button id="start">New Game</button><button id="continue" hidden>Continue</button
+          ><button id="controls">Controls</button><button id="again" hidden>Restart</button>
+        </div>
+        <div id="help" hidden>
+          <div><b>W A S D</b>Move</div>
+          <div><b>Mouse</b>Look</div>
+          <div><b>E</b>Extract time</div>
+          <div><b>Q</b>Transfer time</div>
+          <div><b>Wheel</b>Set seconds</div>
+          <div><b>R</b>Full restart</div>
+          <div><b>T</b>Retry area</div>
+          <div><b>H</b>Clue / details / hide</div>
+          <div><b>V</b>Recall echo</div>
+          <div><b>C</b>Reclaim time</div>
+          <div><b>1–8</b>Whole seconds</div>
+          <div><b>G / F</b>Quality / diagnostics</div>
+          <div><b>Esc</b>Pause</div>
+          <div><b>Drag / ↑↓←→</b>Look fallback</div>
+        </div>
+      </main>
+      <footer>
+        <span>A game by <strong>Srijan Bisural</strong></span>
+        <div>
+          <small>v1.0.2</small><button id="settings">Settings</button
+          ><button id="quality">Quality · Medium</button><button id="meter">FPS off</button>
+          <button id="sound" aria-label="Mute sound">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 9H7L12 5V19L7 15H3Z" />
+              <path id="waves" d="M15 8Q19 12 15 16M18 5Q25 12 18 19" />
+            </svg>
+          </button>
+        </div>
+      </footer>
+    </section>
+    <dialog id="preferences" aria-labelledby="settings-title">
+      <form method="dialog">
+        <span class="eyebrow">The Last Second</span>
+        <h2 id="settings-title">Settings</h2>
+        <label for="opt-volume"
+          >Master volume<input id="opt-volume" type="range" min="0" max="100" step="1" /><output
+            id="val-volume"
+          ></output
+        ></label>
+        <label for="opt-voice">Voice volume<input id="opt-voice" type="range" min="0" max="100" step="1" /><output id="val-voice"></output></label>
+        <label for="opt-music">Music volume<input id="opt-music" type="range" min="0" max="100" step="1" /><output id="val-music"></output></label>
+        <label for="opt-sensitivity"
+          >Look sensitivity<input
+            id="opt-sensitivity"
+            type="range"
+            min="40"
+            max="180"
+            step="5" /><output id="val-sensitivity"></output
+        ></label>
+        <label for="opt-fov"
+          >Field of view<input id="opt-fov" type="range" min="55" max="85" /><output
+            id="val-fov"
+          ></output
+        ></label>
+        <label>First chamber guidance<input type="checkbox" id="opt-guide" /></label>
+        <label>Larger HUD text<input type="checkbox" id="opt-large" /></label>
+        <label
+          >Reduce camera motion and time effects<input type="checkbox" id="opt-reduced"
+        /></label>
+        <button id="back">Done</button>
+      </form>
+    </dialog>
+    <section id="hud" hidden>
+      <div id="objective">
+        <span id="chapter">11:59:59</span>
+        <div id="task"></div>
+      </div>
+      <div id="fps" hidden>… FPS</div>
+      <div id="story" hidden></div>
+      <div id="echo" hidden></div>
+      <div id="focus" hidden></div>
+      <div id="cross"></div>
+      <div id="status"></div>
+      <div id="prompt"></div>
+      <div id="notice"></div>
+      <div id="tank">
+        <label>Reservoir</label><strong id="amount"></strong> <small>/ 10 s</small>
+        <div id="bars"></div>
+      </div>
+      <div id="wheel">
+        <label>Transfer</label><strong id="selected"></strong><small> s</small>
+        <div id="dialHint">Scroll or press 1–8</div>
+      </div>
+      <div id="progress"></div>
+      <div id="guide">
+        WASD &nbsp; Move　 ·　 Mouse &nbsp; Look　 ·　 E &nbsp; Extract　 ·　 Q &nbsp; Transfer　
+        ·　 Esc &nbsp; Pause
+      </div>
+    </section>
+    <section id="choice" hidden>
+      <article>
+        <span class="eyebrow">The Clockmaker’s relay　 ·　 11:59:59</span>
+        <h2>Who gets the last second?</h2>
+        <p>
+          The Clockmaker stopped the landslide by taking time from the whole village. The anchors
+          are set. Will they hold?
+        </p>
+        <div id="balance"></div>
+        <button id="restore">
+          <strong>Restore the village</strong
+          ><span>Reconnect the valley to ordinary time. The mountain will move again.</span>
+        </button>
+        <button id="preserve">
+          <strong>Preserve the last second</strong
+          ><span>Seal the relay. The slide stays still. So does everyone waiting for noon.</span>
+        </button>
+      </article>
+    </section>
+    <section id="sequence" hidden>
+      <span id="stamp" aria-hidden="true"></span><span id="caption" role="status"></span><button id="hold">P　 Pause</button><span id="filmSound"></span><button id="skip">Space　 Skip</button>
+    </section>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

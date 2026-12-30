@@ -1,0 +1,12 @@
+node_modules/
+dist/
+evidence/
+validation/
+checkpoint/
+launch/
+.env*
+*.pem
+*.key
+*.log
+*.zip
+*.bundle
